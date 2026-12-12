@@ -1,0 +1,19 @@
+[
+ null,
+ "",
+ null,
+ "history:   t (125,)   x (125, 8)   mask (125, 8)\nforecast:  tq (37,)\nmissing ratio of the whole dataset: 85.0%\nfirst 6 rows of the mask (rows = time steps, cols = variables):\n [[0. 0. 0. 0. 0. 1. 0. 1.]\n [0. 0. 0. 1. 0. 0. 0. 0.]\n [0. 0. 0. 0. 1. 0. 0. 0.]\n [0. 0. 0. 0. 1. 0. 0. 0.]\n [0. 1. 0. 0. 0. 0. 0. 0.]\n [1. 0. 0. 1. 0. 0. 0. 0.]]\n",
+ null,
+ null,
+ "t            : [0.0, 1.0, 2.0, 3.0, 7.0, 8.0]\nr_k   (Eq. 8): tensor([0.000, 0.667, 0.333, 1.000, 0.333, 0.333])\nD^_k  (Eq.10): tensor([0.000, 0.250, 0.250, 0.250, 1.000, 0.250])\nd_step(Eq.11): tensor([0.000, 0.917, 0.583, 1.000, 1.000, 0.583])  (alpha=beta=1)\nd_step a=.5  : tensor([0.000, 0.458, 0.292, 0.625, 0.667, 0.292])  (alpha=beta=0.5)\nIrr_d (Eq.12): tensor([0.602, 0.500, 1.000])   <- var 0: intervals 1,1,5,1 ; var 1: 2,6 ; var 2: 7 (too few)\nDen   (Eq.13, r=1):\n tensor([[0.462, 0.462, 0.000],\n        [0.439, 0.439, 0.439],\n        [0.439, 0.439, 0.439],\n        [0.000, 0.000, 0.439],\n        [0.000, 0.000, 0.000],\n        [0.000, 0.000, 0.000]])\nd_var (Eq.14, gamma=lambda=0.5):\n tensor([[0.532, 0.481, 0.500],\n        [0.521, 0.470, 0.720],\n        [0.521, 0.470, 0.720],\n        [0.301, 0.250, 0.720],\n        [0.301, 0.250, 0.500],\n        [0.301, 0.250, 0.500]])\n",
+ null,
+ "{'t': (4, 125), 'x': (4, 125, 8), 'm': (4, 125, 8), 'valid': (4, 125), 'irr': (4, 8), 'den': (4, 125, 8), 'tq': (4, 37), 'xq': (4, 37, 8), 'mq': (4, 37, 8)}\nmean r_k        : 0.8493514060974121\nmean delta_step : 0.9585430026054382   <- saturation! (alpha = beta = 1)\nfraction of steps clipped at 1: 0.46933960914611816\nIrr_d of sample 0: tensor([0.770, 0.663, 0.845, 0.802, 0.841, 0.753, 0.758, 0.912])\ndelta_var range  : 0.33130165934562683 -> 0.9429273009300232\n",
+ null,
+ "67,651 trainable parameters   (official ManiDF on real data: 0.31 M)\nStage 1-3 output  h_d      : (4, 8, 64)   -> one vector per variable\naggregation weights w~     : (4, 125, 8)   sum over time = tensor([1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000])\nStage 4 forecast  x_hat    : (4, 37, 8)   = (B, Lq, D)\nuntrained loss             : 1.0873924493789673\n",
+ null,
+ null,
+ "last observed value  MSE/MAE: (1.4476883866289347, 0.9431347049626891)\nManiDF (full)        MSE/MAE: (0.7333246642954263, 0.7063664945403768)\nw/o Both             MSE/MAE: (0.801479109282792, 0.7385359610658656)\nlearned gamma = 0.441, lambda = 0.436\n",
+ null,
+ "[[FIG:nbfig1.png]]\n",
+ null
+]
